@@ -1,0 +1,17 @@
+Myntra project fixes
+====================
+- Fixed the product-detail URL name in shop.html.
+- Restored Product.description and Product.image fields using a new migration.
+- Added media URL serving for uploaded product images in Django DEBUG mode.
+- Added an image upload field to the Django admin form.
+- Kept the existing SQLite database and existing product rows.
+
+Run from the folder containing manage.py:
+1. Install dependencies: python -m pip install -r requirements.txt
+2. Apply migration: python manage.py migrate
+3. Create an admin login if needed: python manage.py createsuperuser
+4. Start server: python manage.py runserver
+5. Open http://127.0.0.1:8000/admin/ and add/edit a Product. Choose an image file in the Image field.
+6. Open http://127.0.0.1:8000/shop/ and click a product to test its details page.
+
+Note: uploaded image files are saved in the media/products/ folder. The database stores the image path, not the image bytes. Back up db.sqlite3 and media/ before replacing a live project.

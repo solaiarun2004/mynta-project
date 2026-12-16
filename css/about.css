@@ -1,0 +1,40 @@
+/* About Section */
+.about-section {
+min-height: calc(100vh - 82px);
+
+
+display: flex;
+justify-content: center;
+align-items: center;
+
+text-align: center;
+color: white;
+
+padding: 40px;
+
+
+}
+
+.about-content {
+max-width: 800px;
+
+
+background: rgba(0, 0, 0, 0.65);
+
+padding: 50px;
+
+border-radius: 20px;
+
+
+}
+
+.about-content h1 {
+font-size: 50px;
+margin-bottom: 25px;
+}
+
+.about-content p {
+font-size: 20px;
+line-height: 1.7;
+margin-bottom: 20px;
+}

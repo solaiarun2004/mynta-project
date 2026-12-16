@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Product | Myntra</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fff7fb, #fce4ec);
+            color: #282c3f;
+            min-height: 100vh;
+            padding: 30px 15px;
+        }
+
+        .booking-card {
+            max-width: 480px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px #00000012;
+        }
+
+        .logo {
+            text-align: center;
+            color: #ff3f6c;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #ff3f6c;
+            font-size: 26px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .product-info {
+            background: #fff7fb;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            line-height: 1.8;
+        }
+
+        .price {
+            color: #ff3f6c;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .stock {
+            color: #16834a;
+            font-weight: bold;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #ff3f6c;
+            box-shadow: 0 0 0 2px #ff3f6c20;
+        }
+
+        .booking-button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 7px;
+            background: #ff3f6c;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .booking-button:hover {
+            background: #e8325c;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+            background: #fff0f0;
+            color: #c62828;
+        }
+
+        .out-of-stock {
+            color: #c62828;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #ff3f6c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .note {
+            font-size: 12px;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 500px) {
+            .booking-card {
+                padding: 22px;
+                margin: 10px auto;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="booking-card">
+
+        <div class="logo">Myntra</div>
+
+        <h1>Book Your Product</h1>
+
+        <!-- Product details -->
+        <div class="product-info">
+            <h2>{{ product.name }}</h2>
+
+            <p><strong>Brand:</strong> {{ product.brand }}</p>
+
+            <p><strong>Category:</strong> {{ product.category }}</p>
+
+            <p class="price">₹{{ product.price|floatformat:2 }}</p>
+
+            <p>
+                <strong>Available stock:</strong>
+                <span class="stock">{{ product.stock }}</span>
+            </p>
+        </div>
+
+        <!-- Display Django messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Booking form -->
+        {% if product.stock > 0 %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label for="customer_name">Your Name</label>
+                <input
+                    type="text"
+                    id="customer_name"
+                    name="customer_name"
+                    placeholder="Enter your full name"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="customer_email">Email Address</label>
+                <input
+                    type="email"
+                    id="customer_email"
+                    name="customer_email"
+                    placeholder="Enter your email address"
+                    required
+                >
+
+                <label for="quantity">Quantity</label>
+                <input
+                    type="number"
+                    id="quantity"
+                    name="quantity"
+                    min="1"
+                    max="{{ product.stock }}"
+                    value="1"
+                    required
+                >
+
+                <p class="note">
+                    Select a quantity between 1 and
+                    {{ product.stock }}.
+                </p>
+
+                <button type="submit" class="booking-button">
+                    Confirm Booking
+                </button>
+            </form>
+
+        {% else %}
+
+            <p class="out-of-stock">
+                Sorry, this product is currently out of stock.
+            </p>
+
+        {% endif %}
+
+        <a href="{% url 'shop' %}" class="back-link">
+            &larr; Back to Shop
+        </a>
+
+    </div>
+
+</body>
+</html>

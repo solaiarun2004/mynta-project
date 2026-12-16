@@ -1,0 +1,495 @@
+/* =================================================
+                         RESET
+        ================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #000;
+            overflow-x: hidden;
+        }
+
+
+        /* =================================================
+                         NAVBAR
+        ================================================= */
+
+        .navbar {
+
+            width: 100%;
+
+            min-height: 70px;
+
+            background: #ff3f6c;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 50px;
+
+            box-shadow:
+                0 3px 10px rgba(0, 0, 0, 0.3);
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+        }
+
+
+        /* =================================================
+                         LOGO
+        ================================================= */
+
+        .logo {
+
+            color: white;
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            white-space: nowrap;
+        }
+
+
+        /* =================================================
+                     NAVIGATION LINKS
+        ================================================= */
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: flex-end;
+
+            gap: 25px;
+        }
+
+
+        .nav-links a {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            padding: 8px 0;
+
+            transition: 0.3s;
+        }
+
+
+        /* HOVER */
+
+        .nav-links a:hover {
+
+            color: #222;
+        }
+
+
+        /* ACTIVE HOME */
+
+        .nav-links .active {
+
+            color: #222;
+
+            border-bottom:
+                2px solid #222;
+
+            padding-bottom: 5px;
+        }
+
+
+        /* =================================================
+                       HERO SECTION
+        ================================================= */
+
+        .hero {
+
+            width: 100%;
+
+            min-height:
+                calc(100vh - 70px);
+
+            background-image:
+                url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=2000&q=90");
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-repeat: no-repeat;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            position: relative;
+        }
+
+
+        /* =================================================
+                       DARK OVERLAY
+        ================================================= */
+
+        .hero::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background:
+                rgba(0, 0, 0, 0.35);
+        }
+
+
+        /* =================================================
+                       HERO CONTENT
+        ================================================= */
+
+        .hero-content {
+
+            position: relative;
+
+            z-index: 2;
+
+            width: 665px;
+
+            padding: 45px;
+
+            text-align: center;
+
+            background:
+                rgba(0, 0, 0, 0.68);
+
+            border-radius: 8px;
+
+            box-shadow:
+                0 10px 35px
+                rgba(0, 0, 0, 0.5);
+
+            backdrop-filter: blur(4px);
+        }
+
+
+        /* =================================================
+                         HERO TITLE
+        ================================================= */
+
+        .hero-content h1 {
+
+            color: white;
+
+            font-size: 60px;
+
+            font-weight: bold;
+
+            margin-bottom: 18px;
+        }
+
+
+        .hero-content h1 span {
+
+            color: #ff3f6c;
+        }
+
+
+        /* =================================================
+                       HERO SUBTITLE
+        ================================================= */
+
+        .hero-content p {
+
+            color: white;
+
+            font-size: 21px;
+
+            margin-bottom: 28px;
+
+            line-height: 1.5;
+        }
+
+
+        /* =================================================
+                       SHOP BUTTON
+        ================================================= */
+
+        .shop-button {
+
+            display: inline-block;
+
+            background-color:
+                #ff3f6c;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 20px;
+
+            font-weight: bold;
+
+            padding: 14px 30px;
+
+            border-radius: 7px;
+
+            transition: 0.3s;
+
+            box-shadow:
+                0 5px 15px
+                rgba(0, 0, 0, 0.3);
+        }
+
+
+        .shop-button:hover {
+
+            background-color:
+                #e7335f;
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 8px 20px
+                rgba(255, 63, 108, 0.5);
+        }
+
+
+        /* =================================================
+                         FEATURE TEXT
+        ================================================= */
+
+        .hero-features {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 25px;
+
+            margin-top: 30px;
+
+            color: #ddd;
+
+            font-size: 14px;
+        }
+
+
+        .hero-features span {
+
+            padding:
+                8px 12px;
+
+            background:
+                rgba(255,255,255,0.08);
+
+            border-radius: 5px;
+        }
+
+
+        /* =================================================
+                          TABLET
+        ================================================= */
+
+        @media (max-width: 1100px) {
+
+            .navbar {
+
+                padding: 0 25px;
+            }
+
+
+            .nav-links {
+
+                gap: 15px;
+            }
+
+
+            .nav-links a {
+
+                font-size: 14px;
+            }
+
+
+            .hero-content {
+
+                width: 600px;
+            }
+
+
+            .hero-content h1 {
+
+                font-size: 48px;
+            }
+        }
+
+
+        /* =================================================
+                          MOBILE
+        ================================================= */
+
+        @media (max-width: 768px) {
+
+            .navbar {
+
+                min-height: auto;
+
+                padding: 18px;
+
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+
+            .logo {
+
+                font-size: 27px;
+            }
+
+
+            .nav-links {
+
+                width: 100%;
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+
+                gap: 14px;
+            }
+
+
+            .nav-links a {
+
+                font-size: 13px;
+            }
+
+
+            .hero {
+
+                min-height:
+                    calc(100vh - 140px);
+
+                padding: 30px 15px;
+            }
+
+
+            .hero-content {
+
+                width: 95%;
+
+                padding: 30px 20px;
+            }
+
+
+            .hero-content h1 {
+
+                font-size: 36px;
+            }
+
+
+            .hero-content p {
+
+                font-size: 17px;
+            }
+
+
+            .shop-button {
+
+                font-size: 17px;
+
+                padding:
+                    12px 24px;
+            }
+
+
+            .hero-features {
+
+                flex-direction: column;
+
+                gap: 8px;
+
+                margin-top: 22px;
+            }
+        }
+
+
+        /* =================================================
+                        SMALL MOBILE
+        ================================================= */
+
+        @media (max-width: 480px) {
+
+            .logo {
+
+                font-size: 24px;
+            }
+
+
+            .nav-links {
+
+                gap: 9px;
+            }
+
+
+            .nav-links a {
+
+                font-size: 12px;
+            }
+
+
+            .hero-content {
+
+                padding: 25px 15px;
+            }
+
+
+            .hero-content h1 {
+
+                font-size: 29px;
+            }
+
+
+            .hero-content p {
+
+                font-size: 15px;
+            }
+
+
+            .shop-button {
+
+                font-size: 15px;
+
+                padding:
+                    11px 20px;
+            }
+        }

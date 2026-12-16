@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | Myntra</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-image:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.50),
+                    rgba(0, 0, 0, 0.50)
+                ),
+                url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=2000&q=90");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+        }
+
+        /* Navigation Bar */
+        nav {
+            width: 100%;
+            min-height: 70px;
+            background: #ff3f6c;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 5%;
+            gap: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.30);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            letter-spacing: 2px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #222;
+        }
+
+        .nav-links .active {
+            color: #222;
+            border-bottom: 2px solid #222;
+            padding-bottom: 5px;
+        }
+
+        /* Registration Section */
+        .register-container {
+            min-height: calc(100vh - 125px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 20px;
+        }
+
+        /* Registration Card */
+        .register-box {
+            width: 480px;
+            max-width: 100%;
+            background: rgba(0, 0, 0, 0.82);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.60);
+            backdrop-filter: blur(5px);
+        }
+
+        .register-title {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .register-title h1 {
+            font-size: 34px;
+            color: #ff3f6c;
+            margin-bottom: 10px;
+        }
+
+        .register-title p {
+            color: #ddd;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* Django Messages */
+        .messages {
+            margin-bottom: 18px;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 8px;
+            background: #fff0f3;
+            color: #c6284b;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .message.success {
+            background: #e8f8ed;
+            color: #207344;
+        }
+
+        /* Form Fields */
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 15px;
+            border: none;
+            outline: none;
+            border-radius: 7px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #222;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            box-shadow: 0 0 0 2px #ff3f6c;
+        }
+
+        .form-group input::placeholder {
+            color: #777;
+        }
+
+        /* Two-column password fields */
+        .input-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .input-row .form-group {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .password-strength {
+            margin-top: 6px;
+            font-size: 12px;
+            color: #ccc;
+        }
+
+        /* Terms and Conditions */
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin: 18px 0 22px;
+            color: #ddd;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .terms input {
+            width: 16px;
+            height: 16px;
+            margin-top: 2px;
+            flex-shrink: 0;
+            cursor: pointer;
+            accent-color: #ff3f6c;
+        }
+
+        .terms a {
+            color: #ff3f6c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .terms a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Registration Button */
+        .register-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 7px;
+            background: #ff3f6c;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .register-btn:hover {
+            background: #e7335f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 63, 108, 0.40);
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 25px 0;
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* Login Link */
+        .login-text {
+            text-align: center;
+            color: #ddd;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .login-text a {
+            color: #ff3f6c;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 5px;
+            transition: 0.3s;
+        }
+
+        .login-text a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 18px;
+            background: rgba(0, 0, 0, 0.85);
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 700px) {
+            nav {
+                padding: 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .register-container {
+                padding: 30px 15px;
+            }
+
+            .register-box {
+                padding: 30px 20px;
+            }
+
+            .register-title h1 {
+                font-size: 30px;
+            }
+
+            .input-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="{% url 'home' %}" class="logo">MYNTRA</a>
+
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'contact' %}">Contact</a>
+            <a href="{% url 'shop' %}">Shop</a>
+            {% if user.is_authenticated %}
+                <form method="post"
+                      action="{% url 'logout' %}"
+                      style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit"
+                            style="background: transparent; border: none; color: white; font-size: 15px; font-weight: bold; cursor: pointer;">
+                        Logout
+                    </button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}" class="active">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Registration Section -->
+    <main class="register-container">
+
+        <section class="register-box">
+
+            <div class="register-title">
+                <h1>Create Account</h1>
+                <p>
+                    Join Myntra and discover the latest
+                    fashion trends.
+                </p>
+            </div>
+
+            <!-- Django Messages -->
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <p class="message{% if 'success' in message.tags %} success{% endif %}">
+                            {{ message }}
+                        </p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <!-- Registration Form -->
+            <form
+                action="{% url 'register' %}"
+                method="POST"
+            >
+                {% csrf_token %}
+
+                <!-- Full Name -->
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input
+                        type="text"
+                        id="fullname"
+                        name="fullname"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        maxlength="150"
+                        required
+                    >
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        maxlength="254"
+                        required
+                    >
+                </div>
+
+                <!-- Mobile Number -->
+                <div class="form-group">
+                    <label for="mobile">Mobile Number</label>
+                    <input
+                        type="tel"
+                        id="mobile"
+                        name="mobile"
+                        placeholder="Enter your 10-digit mobile number"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        inputmode="numeric"
+                        autocomplete="tel"
+                        required
+                    >
+                </div>
+
+                <!-- Password and Confirmation -->
+                <div class="input-row">
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+                        <div class="password-strength">
+                            Minimum 8 characters
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm-password">
+                            Confirm Password
+                        </label>
+                        <input
+                            type="password"
+                            id="confirm-password"
+                            name="confirm_password"
+                            placeholder="Confirm password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <!-- Terms -->
+                <label class="terms">
+                    <input
+                        type="checkbox"
+                        name="terms"
+                        value="accepted"
+                        required
+                    >
+
+                    <span>
+                        I agree to the
+                        <a href="#">Terms &amp; Conditions</a>
+                        and
+                        <a href="#">Privacy Policy</a>.
+                    </span>
+                </label>
+
+                <!-- Submit -->
+                <button type="submit" class="register-btn">
+                    Create Account
+                </button>
+
+            </form>
+
+            <div class="divider">OR</div>
+
+            <!-- Login Link -->
+            <div class="login-text">
+                Already have an account?
+                <a href="{% url 'login' %}">Login Now</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Myntra Fashion Store. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,661 @@
+/* =================================================
+                         RESET
+        ================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            overflow-x: hidden;
+            background: #000;
+            color: white;
+        }
+
+
+        /* =================================================
+                         NAVBAR
+        ================================================= */
+
+        .navbar {
+
+            width: 100%;
+            min-height: 70px;
+
+            background: #ff3f6c;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 50px;
+
+            box-shadow:
+                0 3px 10px rgba(0, 0, 0, 0.3);
+
+            position: sticky;
+            top: 0;
+
+            z-index: 1000;
+        }
+
+
+        /* =================================================
+                         LOGO
+        ================================================= */
+
+        .logo {
+
+            color: white;
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            white-space: nowrap;
+        }
+
+
+        /* =================================================
+                     NAVIGATION LINKS
+        ================================================= */
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: flex-end;
+
+            gap: 25px;
+        }
+
+
+        .nav-links a {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            padding: 8px 0;
+
+            transition: 0.3s;
+        }
+
+
+        .nav-links a:hover {
+
+            color: #222;
+        }
+
+
+        /* ACTIVE ABOUT LINK */
+
+        .nav-links .active {
+
+            color: #222;
+
+            border-bottom:
+                2px solid #222;
+
+            padding-bottom: 5px;
+        }
+
+
+        /* =================================================
+                        ABOUT HERO
+        ================================================= */
+
+        .about-hero {
+
+            width: 100%;
+
+            min-height:
+                calc(100vh - 70px);
+
+            background-image:
+                url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=2000&q=90");
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-repeat: no-repeat;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 60px 20px;
+        }
+
+
+        /* =================================================
+                         IMAGE OVERLAY
+        ================================================= */
+
+        .about-hero::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background:
+                rgba(0, 0, 0, 0.55);
+        }
+
+
+        /* =================================================
+                       ABOUT CONTENT
+        ================================================= */
+
+        .about-container {
+
+            position: relative;
+
+            z-index: 2;
+
+            width: 100%;
+
+            max-width: 1100px;
+
+            background:
+                rgba(0, 0, 0, 0.78);
+
+            border-radius: 15px;
+
+            padding: 50px;
+
+            color: white;
+
+            text-align: center;
+
+            box-shadow:
+                0 10px 35px
+                rgba(0, 0, 0, 0.6);
+
+            backdrop-filter: blur(5px);
+        }
+
+
+        /* =================================================
+                       ABOUT TITLE
+        ================================================= */
+
+        .about-container h1 {
+
+            font-size: 52px;
+
+            margin-bottom: 15px;
+
+            color: white;
+        }
+
+
+        .about-container h1 span {
+
+            color: #ff3f6c;
+        }
+
+
+        /* =================================================
+                     ABOUT SUBTITLE
+        ================================================= */
+
+        .about-subtitle {
+
+            font-size: 20px;
+
+            color: #eeeeee;
+
+            margin-bottom: 35px;
+        }
+
+
+        /* =================================================
+                       ABOUT TEXT
+        ================================================= */
+
+        .about-text {
+
+            max-width: 900px;
+
+            margin: auto;
+
+            line-height: 1.8;
+
+            font-size: 17px;
+
+            color: #dddddd;
+        }
+
+
+        .about-text p {
+
+            margin-bottom: 20px;
+        }
+
+
+        /* =================================================
+                       FEATURE CARDS
+        ================================================= */
+
+        .features {
+
+            margin-top: 40px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 20px;
+        }
+
+
+        .feature-card {
+
+            background:
+                rgba(255, 255, 255, 0.10);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.15);
+
+            border-radius: 10px;
+
+            padding: 25px 15px;
+
+            transition: 0.3s;
+        }
+
+
+        .feature-card:hover {
+
+            background:
+                rgba(255, 63, 108, 0.75);
+
+            transform:
+                translateY(-7px);
+
+            box-shadow:
+                0 8px 20px
+                rgba(0, 0, 0, 0.4);
+        }
+
+
+        /* =================================================
+                       FEATURE ICON
+        ================================================= */
+
+        .feature-icon {
+
+            font-size: 35px;
+
+            margin-bottom: 12px;
+        }
+
+
+        /* =================================================
+                       FEATURE TITLE
+        ================================================= */
+
+        .feature-card h3 {
+
+            font-size: 19px;
+
+            margin-bottom: 8px;
+        }
+
+
+        /* =================================================
+                       FEATURE TEXT
+        ================================================= */
+
+        .feature-card p {
+
+            font-size: 14px;
+
+            color: #dddddd;
+
+            line-height: 1.5;
+        }
+
+
+        /* =================================================
+                       MISSION SECTION
+        ================================================= */
+
+        .mission {
+
+            margin-top: 40px;
+
+            padding: 30px;
+
+            background:
+                rgba(255, 63, 108, 0.85);
+
+            border-radius: 10px;
+        }
+
+
+        .mission h2 {
+
+            font-size: 28px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .mission p {
+
+            font-size: 16px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =================================================
+                       SHOP BUTTON
+        ================================================= */
+
+        .shop-button {
+
+            display: inline-block;
+
+            margin-top: 30px;
+
+            padding: 14px 30px;
+
+            background:
+                #ff3f6c;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            border-radius: 7px;
+
+            transition: 0.3s;
+        }
+
+
+        .shop-button:hover {
+
+            background:
+                #e7335f;
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 5px 15px
+                rgba(255, 63, 108, 0.4);
+        }
+
+
+        /* =================================================
+                         FOOTER
+        ================================================= */
+
+        footer {
+
+            text-align: center;
+
+            padding: 20px;
+
+            background:
+                rgba(0, 0, 0, 0.90);
+
+            color: #ccc;
+
+            font-size: 14px;
+        }
+
+
+        /* =================================================
+                          TABLET
+        ================================================= */
+
+        @media (max-width: 1000px) {
+
+            .navbar {
+
+                padding: 0 25px;
+            }
+
+
+            .nav-links {
+
+                gap: 15px;
+            }
+
+
+            .nav-links a {
+
+                font-size: 14px;
+            }
+
+
+            .features {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .about-container {
+
+                padding: 40px;
+            }
+
+
+            .about-container h1 {
+
+                font-size: 44px;
+            }
+        }
+
+
+        /* =================================================
+                          MOBILE
+        ================================================= */
+
+        @media (max-width: 768px) {
+
+            .navbar {
+
+                min-height: auto;
+
+                padding: 18px;
+
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+
+            .logo {
+
+                font-size: 27px;
+            }
+
+
+            .nav-links {
+
+                width: 100%;
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+
+                gap: 14px;
+            }
+
+
+            .nav-links a {
+
+                font-size: 14px;
+            }
+
+
+            .about-hero {
+
+                min-height: 100vh;
+
+                padding: 30px 15px;
+            }
+
+
+            .about-container {
+
+                width: 95%;
+
+                padding: 30px 20px;
+            }
+
+
+            .about-container h1 {
+
+                font-size: 34px;
+            }
+
+
+            .about-subtitle {
+
+                font-size: 17px;
+            }
+
+
+            .about-text {
+
+                font-size: 15px;
+            }
+
+
+            .features {
+
+                grid-template-columns: 1fr;
+
+                gap: 15px;
+            }
+
+
+            .mission {
+
+                padding: 22px 15px;
+            }
+
+
+            .mission h2 {
+
+                font-size: 24px;
+            }
+        }
+
+
+        /* =================================================
+                       SMALL MOBILE
+        ================================================= */
+
+        @media (max-width: 480px) {
+
+            .logo {
+
+                font-size: 24px;
+            }
+
+
+            .nav-links {
+
+                gap: 9px;
+            }
+
+
+            .nav-links a {
+
+                font-size: 12px;
+            }
+
+
+            .about-container {
+
+                padding: 25px 15px;
+            }
+
+
+            .about-container h1 {
+
+                font-size: 29px;
+            }
+
+
+            .about-subtitle {
+
+                font-size: 15px;
+            }
+
+
+            .about-text {
+
+                font-size: 14px;
+            }
+
+
+            .feature-card {
+
+                padding: 20px 12px;
+            }
+
+
+            .mission h2 {
+
+                font-size: 22px;
+            }
+
+
+            .mission p {
+
+                font-size: 14px;
+            }
+
+
+            .shop-button {
+
+                font-size: 15px;
+
+                padding:
+                    12px 22px;
+            }
+
+
+            footer {
+
+                font-size: 12px;
+            }
+        }

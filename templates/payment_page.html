@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPI Payment | Myntra</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:28px 15px;background:#fff7fb;color:#282c3f;font-family:Arial,sans-serif}
+.card{max-width:520px;margin:20px auto;background:white;padding:28px;border-radius:16px;box-shadow:0 8px 28px #00000012;text-align:center}
+h1{color:#ff3f6c;margin-top:0}.amount{font-size:28px;font-weight:bold;color:#ff3f6c}
+.qr{width:min(100%,360px);height:auto;border:1px solid #eee;border-radius:12px;margin:15px auto}
+label{display:block;text-align:left;font-weight:bold;margin:18px 0 7px}
+input{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button,.link{display:inline-block;border:0;border-radius:8px;background:#ff3f6c;color:white;padding:13px 18px;font-weight:bold;text-decoration:none;cursor:pointer;margin-top:16px}
+.note{font-size:13px;color:#666;line-height:1.5}.msg{padding:10px;background:#fff0f2;border-radius:7px;margin:10px 0;text-align:left}
+</style></head><body>
+<div class="card">
+<h1>Complete Your Payment</h1>
+<p>Order #{{ order.id }} · {{ order.product.name }}</p>
+<p class="amount">₹{{ order.total_price|floatformat:2 }}</p>
+<p>Scan this QR code using any UPI app</p>
+<img class="qr" src="{% static 'images/my_upi_qr.jpeg' %}" alt="UPI QR code">
+<p><strong>UPI ID:</strong> solaiarun22bca129-3@okicici</p>
+<p class="note">Pay the exact order amount. After paying, enter the UPI transaction ID / UTR number below. Your payment remains pending until the admin checks the transaction in the bank/UPI account.</p>
+{% if messages %}{% for message in messages %}<div class="msg">{{ message }}</div>{% endfor %}{% endif %}
+{% if payment.status == "PAID" %}
+<p><strong>Payment verified successfully.</strong></p>
+{% else %}
+<form method="post">{% csrf_token %}
+<label for="utr">UPI Transaction ID / UTR Number</label>
+<input id="utr" name="upi_transaction_id" maxlength="100" minlength="6" value="{{ payment.upi_transaction_id }}" placeholder="Enter transaction reference number" required>
+<button type="submit">Submit Payment Details</button>
+</form>
+{% endif %}
+<a class="link" href="{% url 'order_history' %}">View My Orders</a>
+</div></body></html>

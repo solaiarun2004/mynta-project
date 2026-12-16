@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order History | Myntra</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 28px 16px; font-family: Arial, sans-serif; background: #fff7fb; color: #282c3f; }
+        main { max-width: 900px; margin: auto; }
+        h1 { color: #ff3f6c; }
+        .message, .order, .empty { background: #fff; padding: 18px; border-radius: 12px; margin: 14px 0; box-shadow: 0 3px 14px #0000000c; }
+        .message { background: #eaf8ef; }
+        .order h2 { margin-top: 0; }
+        .button { display: inline-block; margin: 10px 8px 0 0; padding: 11px 16px; border-radius: 7px; background: #ff3f6c; color: white; text-decoration: none; }
+        .muted { color: #666; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Your Orders</h1>
+    {% if messages %}
+        {% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}
+    {% endif %}
+    {% if customer_email %}<p class="muted">Orders for {{ customer_email }}</p>{% endif %}
+    {% for order in orders %}
+        <section class="order">
+            <h2>{{ order.product.name }}</h2>
+            <p><strong>Order number:</strong> {{ order.id }}</p>
+            <p><strong>Customer:</strong> {{ order.customer_name }}</p>
+            <p><strong>Email:</strong> {{ order.customer_email }}</p>
+            <p><strong>Quantity:</strong> {{ order.quantity }}</p>
+            <p><strong>Total:</strong> ₹{{ order.total_price|floatformat:2 }}</p>
+            <p><strong>Order date:</strong> {{ order.order_date|date:"d M Y, h:i A" }}</p>
+            {% if order.payment %}
+                <p><strong>Payment status:</strong> {{ order.payment.get_status_display }}</p>
+                {% if order.payment.status != "PAID" %}
+                    <a class="button" href="{% url 'payment_page' order.id %}">Complete / Update Payment</a>
+                {% endif %}
+            {% endif %}
+        </section>
+    {% empty %}
+        <div class="empty"><p>No orders to display yet. Book a product to see it here.</p></div>
+    {% endfor %}
+    <a class="button" href="{% url 'shop' %}">Continue Shopping</a>
+    <a class="button" href="{% url 'home' %}">Home</a>
+</main>
+</body>
+</html>

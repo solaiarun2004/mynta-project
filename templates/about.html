@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Myntra - About</title>
+
+
+    <style>
+
+        /* =================================================
+                         RESET
+        ================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            overflow-x: hidden;
+            background: #000;
+            color: white;
+        }
+
+
+        /* =================================================
+                         NAVBAR
+        ================================================= */
+
+        .navbar {
+
+            width: 100%;
+            min-height: 70px;
+
+            background: #ff3f6c;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 50px;
+
+            box-shadow:
+                0 3px 10px rgba(0, 0, 0, 0.3);
+
+            position: sticky;
+            top: 0;
+
+            z-index: 1000;
+        }
+
+
+        /* =================================================
+                         LOGO
+        ================================================= */
+
+        .logo {
+
+            color: white;
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            white-space: nowrap;
+        }
+
+
+        /* =================================================
+                     NAVIGATION LINKS
+        ================================================= */
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: flex-end;
+
+            gap: 25px;
+        }
+
+
+        .nav-links a {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            padding: 8px 0;
+
+            transition: 0.3s;
+        }
+
+
+        .nav-links a:hover {
+
+            color: #222;
+        }
+
+
+        /* ACTIVE ABOUT LINK */
+
+        .nav-links .active {
+
+            color: #222;
+
+            border-bottom:
+                2px solid #222;
+
+            padding-bottom: 5px;
+        }
+
+
+        /* =================================================
+                        ABOUT HERO
+        ================================================= */
+
+        .about-hero {
+
+            width: 100%;
+
+            min-height:
+                calc(100vh - 70px);
+
+            background-image:
+                url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=2000&q=90");
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-repeat: no-repeat;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 60px 20px;
+        }
+
+
+        /* =================================================
+                         IMAGE OVERLAY
+        ================================================= */
+
+        .about-hero::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background:
+                rgba(0, 0, 0, 0.55);
+        }
+
+
+        /* =================================================
+                       ABOUT CONTENT
+        ================================================= */
+
+        .about-container {
+
+            position: relative;
+
+            z-index: 2;
+
+            width: 100%;
+
+            max-width: 1100px;
+
+            background:
+                rgba(0, 0, 0, 0.78);
+
+            border-radius: 15px;
+
+            padding: 50px;
+
+            color: white;
+
+            text-align: center;
+
+            box-shadow:
+                0 10px 35px
+                rgba(0, 0, 0, 0.6);
+
+            backdrop-filter: blur(5px);
+        }
+
+
+        /* =================================================
+                       ABOUT TITLE
+        ================================================= */
+
+        .about-container h1 {
+
+            font-size: 52px;
+
+            margin-bottom: 15px;
+
+            color: white;
+        }
+
+
+        .about-container h1 span {
+
+            color: #ff3f6c;
+        }
+
+
+        /* =================================================
+                     ABOUT SUBTITLE
+        ================================================= */
+
+        .about-subtitle {
+
+            font-size: 20px;
+
+            color: #eeeeee;
+
+            margin-bottom: 35px;
+        }
+
+
+        /* =================================================
+                       ABOUT TEXT
+        ================================================= */
+
+        .about-text {
+
+            max-width: 900px;
+
+            margin: auto;
+
+            line-height: 1.8;
+
+            font-size: 17px;
+
+            color: #dddddd;
+        }
+
+
+        .about-text p {
+
+            margin-bottom: 20px;
+        }
+
+
+        /* =================================================
+                       FEATURE CARDS
+        ================================================= */
+
+        .features {
+
+            margin-top: 40px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 20px;
+        }
+
+
+        .feature-card {
+
+            background:
+                rgba(255, 255, 255, 0.10);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.15);
+
+            border-radius: 10px;
+
+            padding: 25px 15px;
+
+            transition: 0.3s;
+        }
+
+
+        .feature-card:hover {
+
+            background:
+                rgba(255, 63, 108, 0.75);
+
+            transform:
+                translateY(-7px);
+
+            box-shadow:
+                0 8px 20px
+                rgba(0, 0, 0, 0.4);
+        }
+
+
+        /* =================================================
+                       FEATURE ICON
+        ================================================= */
+
+        .feature-icon {
+
+            font-size: 35px;
+
+            margin-bottom: 12px;
+        }
+
+
+        /* =================================================
+                       FEATURE TITLE
+        ================================================= */
+
+        .feature-card h3 {
+
+            font-size: 19px;
+
+            margin-bottom: 8px;
+        }
+
+
+        /* =================================================
+                       FEATURE TEXT
+        ================================================= */
+
+        .feature-card p {
+
+            font-size: 14px;
+
+            color: #dddddd;
+
+            line-height: 1.5;
+        }
+
+
+        /* =================================================
+                       MISSION SECTION
+        ================================================= */
+
+        .mission {
+
+            margin-top: 40px;
+
+            padding: 30px;
+
+            background:
+                rgba(255, 63, 108, 0.85);
+
+            border-radius: 10px;
+        }
+
+
+        .mission h2 {
+
+            font-size: 28px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .mission p {
+
+            font-size: 16px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =================================================
+                       SHOP BUTTON
+        ================================================= */
+
+        .shop-button {
+
+            display: inline-block;
+
+            margin-top: 30px;
+
+            padding: 14px 30px;
+
+            background:
+                #ff3f6c;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            border-radius: 7px;
+
+            transition: 0.3s;
+        }
+
+
+        .shop-button:hover {
+
+            background:
+                #e7335f;
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 5px 15px
+                rgba(255, 63, 108, 0.4);
+        }
+
+
+        /* =================================================
+                         FOOTER
+        ================================================= */
+
+        footer {
+
+            text-align: center;
+
+            padding: 20px;
+
+            background:
+                rgba(0, 0, 0, 0.90);
+
+            color: #ccc;
+
+            font-size: 14px;
+        }
+
+
+        /* =================================================
+                          TABLET
+        ================================================= */
+
+        @media (max-width: 1000px) {
+
+            .navbar {
+
+                padding: 0 25px;
+            }
+
+
+            .nav-links {
+
+                gap: 15px;
+            }
+
+
+            .nav-links a {
+
+                font-size: 14px;
+            }
+
+
+            .features {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .about-container {
+
+                padding: 40px;
+            }
+
+
+            .about-container h1 {
+
+                font-size: 44px;
+            }
+        }
+
+
+        /* =================================================
+                          MOBILE
+        ================================================= */
+
+        @media (max-width: 768px) {
+
+            .navbar {
+
+                min-height: auto;
+
+                padding: 18px;
+
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+
+            .logo {
+
+                font-size: 27px;
+            }
+
+
+            .nav-links {
+
+                width: 100%;
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+
+                gap: 14px;
+            }
+
+
+            .nav-links a {
+
+                font-size: 14px;
+            }
+
+
+            .about-hero {
+
+                min-height: 100vh;
+
+                padding: 30px 15px;
+            }
+
+
+            .about-container {
+
+                width: 95%;
+
+                padding: 30px 20px;
+            }
+
+
+            .about-container h1 {
+
+                font-size: 34px;
+            }
+
+
+            .about-subtitle {
+
+                font-size: 17px;
+            }
+
+
+            .about-text {
+
+                font-size: 15px;
+            }
+
+
+            .features {
+
+                grid-template-columns: 1fr;
+
+                gap: 15px;
+            }
+
+
+            .mission {
+
+                padding: 22px 15px;
+            }
+
+
+            .mission h2 {
+
+                font-size: 24px;
+            }
+        }
+
+
+        /* =================================================
+                       SMALL MOBILE
+        ================================================= */
+
+        @media (max-width: 480px) {
+
+            .logo {
+
+                font-size: 24px;
+            }
+
+
+            .nav-links {
+
+                gap: 9px;
+            }
+
+
+            .nav-links a {
+
+                font-size: 12px;
+            }
+
+
+            .about-container {
+
+                padding: 25px 15px;
+            }
+
+
+            .about-container h1 {
+
+                font-size: 29px;
+            }
+
+
+            .about-subtitle {
+
+                font-size: 15px;
+            }
+
+
+            .about-text {
+
+                font-size: 14px;
+            }
+
+
+            .feature-card {
+
+                padding: 20px 12px;
+            }
+
+
+            .mission h2 {
+
+                font-size: 22px;
+            }
+
+
+            .mission p {
+
+                font-size: 14px;
+            }
+
+
+            .shop-button {
+
+                font-size: 15px;
+
+                padding:
+                    12px 22px;
+            }
+
+
+            footer {
+
+                font-size: 12px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ==================================================
+                         NAVBAR
+    =================================================== -->
+
+<header class="navbar">
+
+    <!-- MYNTRA LOGO -->
+    <div class="logo">
+        MYNTRA
+    </div>
+
+    <!-- NAVIGATION LINKS -->
+    <div class="nav-links">
+
+        <a href="{% url 'home' %}">
+            Home
+        </a>
+
+        <a href="{% url 'about' %}" class="active">
+            About
+        </a>
+
+        <a href="{% url 'contact' %}">
+            Contact
+        </a>
+
+        <a href="{% url 'shop' %}">
+            Shop
+        </a>
+
+        {% if user.is_authenticated %}
+
+            <form method="post"
+                  action="{% url 'logout' %}"
+                  style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="nav-button">
+                    Logout
+                </button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+
+            <a href="{% url 'register' %}">
+                Register
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</header>
+
+
+
+
+    <!-- ==================================================
+                       ABOUT HERO
+    =================================================== -->
+
+    <section class="about-hero">
+
+
+        <div class="about-container">
+
+
+            <!-- TITLE -->
+
+            <h1>
+
+                About
+
+                <span>
+                    Myntra
+                </span>
+
+            </h1>
+
+
+            <!-- SUBTITLE -->
+
+            <p class="about-subtitle">
+
+                Your Fashion. Your Style. Your Choice.
+
+            </p>
+
+
+            <!-- ABOUT DESCRIPTION -->
+
+            <div class="about-text">
+
+
+                <p>
+
+                    Welcome to Myntra, your trusted destination
+                    for modern fashion and lifestyle products.
+
+                    We provide a wide range of clothing,
+                    footwear, accessories and beauty products
+                    for everyone.
+
+                </p>
+
+
+                <p>
+
+                    Our goal is to make online shopping simple,
+                    convenient and enjoyable.
+
+                    From the latest fashion trends to everyday
+                    essentials, Myntra brings everything together
+                    in one place.
+
+                </p>
+
+
+                <p>
+
+                    We focus on quality products, affordable
+                    prices, secure shopping and excellent
+                    customer service.
+
+                </p>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                             FEATURES
+            ================================================== -->
+
+            <div class="features">
+
+
+                <!-- FEATURE 1 -->
+
+                <div class="feature-card">
+
+
+                    <div class="feature-icon">
+
+                        👗
+
+                    </div>
+
+
+                    <h3>
+
+                        Latest Fashion
+
+                    </h3>
+
+
+                    <p>
+
+                        Discover the latest styles
+                        and fashion trends.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <!-- FEATURE 2 -->
+
+                <div class="feature-card">
+
+
+                    <div class="feature-icon">
+
+                        🛍️
+
+                    </div>
+
+
+                    <h3>
+
+                        Easy Shopping
+
+                    </h3>
+
+
+                    <p>
+
+                        Shop your favourite products
+                        easily online.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <!-- FEATURE 3 -->
+
+                <div class="feature-card">
+
+
+                    <div class="feature-icon">
+
+                        🔒
+
+                    </div>
+
+
+                    <h3>
+
+                        Secure Payment
+
+                    </h3>
+
+
+                    <p>
+
+                        Safe and secure payment
+                        experience.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <!-- FEATURE 4 -->
+
+                <div class="feature-card">
+
+
+                    <div class="feature-icon">
+
+                        🚚
+
+                    </div>
+
+
+                    <h3>
+
+                        Fast Delivery
+
+                    </h3>
+
+
+                    <p>
+
+                        Get your products delivered
+                        to your doorstep.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                             MISSION
+            ================================================== -->
+
+            <div class="mission">
+
+
+                <h2>
+
+                    Our Mission
+
+                </h2>
+
+
+                <p>
+
+                    Our mission is to make fashion accessible
+                    to everyone by providing a simple, secure
+                    and enjoyable online shopping experience.
+
+                </p>
+
+
+            </div>
+
+
+
+            <!-- SHOP BUTTON -->
+
+            <a href="/shop"
+               class="shop-button">
+
+                Explore Products
+
+            </a>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+                         FOOTER
+    =================================================== -->
+
+    <footer>
+
+        <p>
+
+            © 2026 Myntra Fashion Store.
+            All Rights Reserved.
+
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

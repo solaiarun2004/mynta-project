@@ -1,0 +1,22 @@
+MYNTRA PROJECT - QR PAYMENT AND ADMIN DASHBOARD
+
+1. Extract the project ZIP.
+2. Open a terminal in the folder containing manage.py.
+3. Activate your virtual environment.
+4. Install requirements: pip install -r requirements.txt
+5. Run: python manage.py makemigrations shop
+6. Run: python manage.py migrate
+7. If you do not already have a staff/superuser account: python manage.py createsuperuser
+8. Run: python manage.py runserver
+9. Customer flow: Shop > Product > Book Now > submit order > scan QR > pay exact amount > enter UTR > submit.
+10. Admin dashboard: http://127.0.0.1:8000/admin-dashboard/
+11. Django admin: http://127.0.0.1:8000/admin/
+12. In Django admin, open Shop > Payments. Check the actual incoming transaction in your UPI/bank app before changing status to Paid.
+
+PAYMENT SAFETY:
+- This implementation uses your supplied static UPI QR image and manual UTR submission.
+- Submitting a UTR does NOT prove that money was received.
+- The website does NOT automatically contact Google Pay, PhonePe, the bank, or UPI.
+- Admin must independently confirm the exact amount and transaction in the receiving bank/UPI account before marking Paid.
+- Never mark a payment Paid based only on a screenshot or customer-entered UTR.
+- For automatic confirmation, integrate a payment gateway such as Razorpay with server-side verified webhooks.

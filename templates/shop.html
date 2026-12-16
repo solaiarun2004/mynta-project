@@ -1,0 +1,803 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop | Myntra</title>
+
+<style>
+:root {
+    --pink: #ff3f6c;
+    --purple: #7040df;
+    --ink: #282c3f;
+    --muted: #696b79;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fashion Background Image */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            rgba(255, 247, 250, 0.72),
+            rgba(248, 246, 255, 0.72)
+        ),
+        url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1920&q=80");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Navigation */
+.navbar {
+    min-height: 76px;
+    padding: 14px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: #ffffffed;
+    border-bottom: 1px solid #282c3f10;
+    box-shadow: 0 8px 28px #282c3f0f;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: var(--pink);
+    font-size: 30px;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.nav-links a,
+.logout-button {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .7px;
+}
+
+.nav-links a:hover,
+.logout-button:hover {
+    color: var(--pink);
+}
+
+.logout-form {
+    display: inline;
+    margin: 0;
+}
+
+.logout-button {
+    border: 0;
+    background: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Hero */
+.hero {
+    width: min(1180px, 90%);
+    margin: 36px auto 24px;
+    padding: clamp(28px, 5vw, 58px);
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    color: white;
+    background: linear-gradient(
+        115deg,
+        #ff3f6c,
+        #ef397c 48%,
+        #7545e8
+    );
+    box-shadow: 0 18px 45px #e0367338;
+}
+
+.hero:before,
+.hero:after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: #ffffff20;
+    pointer-events: none;
+}
+
+.hero:before {
+    width: 290px;
+    height: 290px;
+    right: -65px;
+    top: -115px;
+}
+
+.hero:after {
+    width: 190px;
+    height: 190px;
+    right: 145px;
+    bottom: -125px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 690px;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 8px 13px;
+    border: 1px solid #ffffff60;
+    border-radius: 30px;
+    background: #ffffff26;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 5vw, 58px);
+    line-height: 1.05;
+    margin-bottom: 16px;
+}
+
+.hero h1 span {
+    color: #ffe0a8;
+}
+
+.hero p {
+    max-width: 550px;
+    line-height: 1.7;
+    font-size: 16px;
+    color: #ffffffeb;
+}
+
+/* Search */
+.search-box {
+    width: min(760px, 90%);
+    margin: 28px auto 18px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 17px 20px;
+    border: 1px solid #7040df20;
+    border-radius: 16px;
+    outline: none;
+    background: #fffffff2;
+    box-shadow: 0 8px 26px #282c3f12;
+    font-size: 15px;
+    color: var(--ink);
+}
+
+.search-box input:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 4px #ff3f6c1a;
+}
+
+/* Heading */
+.section-heading {
+    width: min(1180px, 90%);
+    margin: 36px auto 20px;
+}
+
+.section-heading h2 {
+    font-size: clamp(23px, 3vw, 30px);
+}
+
+.section-heading h2 span {
+    color: var(--pink);
+}
+
+.section-heading p {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Categories */
+.categories {
+    width: min(1180px, 90%);
+    margin: 0 auto 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.category-btn {
+    padding: 10px 19px;
+    border: 1px solid #e7e2ef;
+    border-radius: 30px;
+    background: #ffffffe0;
+    color: #4e5062;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .22s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    color: white;
+    border-color: transparent;
+    background: linear-gradient(110deg, var(--pink), #ec4ba5);
+    box-shadow: 0 7px 18px #ff3f6c38;
+}
+
+/* Product Grid */
+.product-grid {
+    width: min(1280px, 94%);
+    margin: 0 auto;
+    padding: 12px 1% 64px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.product-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #282c3f10;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 8px 24px #282c3f12;
+    transition: transform .28s, box-shadow .28s;
+}
+
+.product-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 36px #4b2e6926;
+}
+
+/* Product Image */
+.product-image {
+    width: 100%;
+    height: 285px;
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(145deg, #fff0f5, #f1edff);
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .45s;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.06);
+}
+
+.image-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: #fffffff2;
+    color: var(--pink);
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.no-image {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    color: #77758a;
+    font-size: 14px;
+}
+
+/* Product Details */
+.product-info {
+    padding: 18px;
+}
+
+.product-brand {
+    margin-bottom: 7px;
+    color: #8b8298;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+}
+
+.product-name {
+    min-height: 42px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 750;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.product-price {
+    margin-bottom: 16px;
+    color: #242638;
+    font-size: 20px;
+    font-weight: 900;
+}
+
+/* View Details */
+.details-btn {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 11px;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(110deg, var(--pink), #ed4b9c);
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 7px 15px #ff3f6c2e;
+    transition: .2s;
+}
+
+.details-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px #ff3f6c47;
+}
+
+/* Empty Products */
+.empty-message {
+    grid-column: 1 / -1;
+    padding: 55px 24px;
+    border: 1px solid #7040df1a;
+    border-radius: 20px;
+    background: #ffffffe0;
+    text-align: center;
+}
+
+.empty-message h2 {
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+
+.empty-message p {
+    margin-bottom: 22px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.admin-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: white;
+    text-decoration: none;
+    font-weight: 750;
+}
+
+/* Footer */
+footer {
+    padding: 30px 15px;
+    background: #25243a;
+    color: #ffffffdf;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+footer strong {
+    color: #ff8aaa;
+}
+
+/* Responsive */
+@media (max-width: 1050px) {
+    .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .product-image {
+        height: 260px;
+    }
+
+    .nav-links {
+        gap: 14px;
+    }
+}
+
+@media (max-width: 760px) {
+    .navbar {
+        position: relative;
+        flex-direction: column;
+        gap: 13px;
+        padding: 17px 4%;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .hero {
+        margin-top: 22px;
+        border-radius: 22px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        width: 96%;
+    }
+
+    .product-image {
+        height: 225px;
+    }
+
+    .product-info {
+        padding: 13px;
+    }
+
+    .product-name {
+        font-size: 14px;
+        min-height: 38px;
+    }
+}
+
+@media (max-width: 420px) {
+    .logo {
+        font-size: 27px;
+    }
+
+    .nav-links {
+        gap: 11px;
+    }
+
+    .nav-links a,
+    .logout-button {
+        font-size: 10px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+        width: min(340px, 92%);
+    }
+
+    .product-image {
+        height: 320px;
+    }
+
+    .product-name {
+        font-size: 16px;
+        min-height: auto;
+    }
+
+    .hero {
+        padding: 28px 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+    <a href="{% url 'home' %}" class="logo">
+        Myntra<span>.</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="{% url 'home' %}">HOME</a>
+        <a href="{% url 'about' %}">ABOUT</a>
+        <a href="{% url 'shop' %}">SHOP</a>
+        <a href="{% url 'contact' %}">CONTACT</a>
+
+        {% if user.is_authenticated %}
+        <form class="logout-form" method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="logout-button" type="submit">LOGOUT</button>
+        </form>
+        {% else %}
+        <a href="{% url 'login' %}">LOGIN</a>
+        <a href="{% url 'register' %}">REGISTER</a>
+        {% endif %}
+    </div>
+</nav>
+
+<main>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="eyebrow">Your style, your story</span>
+
+            <h1>
+                Find Your <span>Fashion</span><br>
+                Favourite.
+            </h1>
+
+            <p>
+                Discover fresh looks, everyday essentials,
+                and styles made for you. Your next favourite
+                outfit is waiting.
+            </p>
+        </div>
+    </section>
+
+    <!-- Search -->
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search products, brands and more..."
+            aria-label="Search products"
+        >
+    </div>
+
+    <!-- Heading -->
+    <section class="section-heading">
+        <h2>Explore the <span>Collection</span></h2>
+        <p>Pick your category and find a style you love.</p>
+    </section>
+
+    <!-- Category Filters -->
+    <div class="categories">
+        <button class="category-btn active" type="button" data-category="all">
+            All Products
+        </button>
+
+        <button class="category-btn" type="button" data-category="men">
+            Men
+        </button>
+
+        <button class="category-btn" type="button" data-category="women">
+            Women
+        </button>
+
+        <button class="category-btn" type="button" data-category="kids">
+            Kids
+        </button>
+
+        <button class="category-btn" type="button" data-category="beauty">
+            Beauty
+        </button>
+
+        <button class="category-btn" type="button" data-category="footwear">
+            Footwear
+        </button>
+
+        <button class="category-btn" type="button" data-category="accessories">
+            Accessories
+        </button>
+    </div>
+
+    <!-- Products -->
+    <section class="product-grid" id="productGrid">
+
+        {% for product in products %}
+
+        <article
+            class="product-card"
+            data-name="{{ product.name|lower }}"
+            data-brand="{{ product.brand|lower }}"
+            data-category="{{ product.category|lower }}"
+        >
+
+            <!-- PRODUCT IMAGE -->
+            <div class="product-image">
+
+                {% if product.image %}
+
+                    <img
+                        src="{{ product.image.url }}"
+                        alt="{{ product.name }}"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='https://placehold.co/500x600/fce7f3/282c3f?text=Product+Image';"
+                    >
+
+                {% elif product.category == 'Men' %}
+
+                    <img
+                        src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80"
+                        alt="{{ product.name }}"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='https://placehold.co/500x600/fce7f3/282c3f?text=Product+Image';"
+                    >
+
+                {% elif product.category == 'Women' %}
+
+                    <img
+                        src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80"
+                        alt="{{ product.name }}"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='https://placehold.co/500x600/fce7f3/282c3f?text=Product+Image';"
+                    >
+
+                {% elif product.category == 'Kids' %}
+
+                    <img
+                        src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80"
+                        alt="{{ product.name }}"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='https://placehold.co/500x600/fce7f3/282c3f?text=Product+Image';"
+                    >
+
+                {% elif product.category == 'Beauty' %}
+
+                    <img
+                        src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80"
+                        alt="{{ product.name }}"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='https://placehold.co/500x600/fce7f3/282c3f?text=Product+Image';"
+                    >
+
+                {% elif product.category == 'Footwear' %}
+
+                    <img
+                        src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
+                        alt="{{ product.name }}"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='https://placehold.co/500x600/fce7f3/282c3f?text=Product+Image';"
+                    >
+
+                {% elif product.category == 'Accessories' %}
+
+                    <img
+                        src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80"
+                        alt="{{ product.name }}"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='https://placehold.co/500x600/fce7f3/282c3f?text=Product+Image';"
+                    >
+
+                {% else %}
+
+                    <div class="no-image">
+                        Product image unavailable
+                    </div>
+
+                {% endif %}
+
+                <span class="image-badge">STYLE PICK</span>
+
+            </div>
+
+            <!-- Product Information -->
+            <div class="product-info">
+
+                <p class="product-brand">
+                    {{ product.brand }}
+                </p>
+
+                <h2 class="product-name">
+                    {{ product.name }}
+                </h2>
+
+                <p class="product-price">
+                    ₹{{ product.price|floatformat:2 }}
+                </p>
+
+                <a
+                    href="{% url 'product_detail_page' product.id %}"
+                    class="details-btn"
+                >
+                    View Details &rarr;
+                </a>
+
+            </div>
+        </article>
+
+        {% empty %}
+
+        <div class="empty-message">
+            <h2>Your collection is waiting!</h2>
+
+            <p>
+                No products have been added yet.
+                Add product names, brands, categories and prices
+                in Django Admin to display them here.
+            </p>
+
+            <a href="/admin/" class="admin-btn">
+                Go to Admin
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </section>
+</main>
+
+<!-- Footer -->
+<footer>
+    <p>
+        <strong>Myntra Fashion Store</strong>
+        &copy; 2026. All rights reserved.
+    </p>
+
+    <p>
+        Fashion for Everyone · Find your style, every day.
+    </p>
+</footer>
+
+<!-- Search and Category Filtering -->
+<script>
+const searchInput = document.getElementById("searchInput");
+
+const productCards =
+    document.querySelectorAll(".product-card");
+
+const categoryButtons =
+    document.querySelectorAll(".category-btn");
+
+let selectedCategory = "all";
+
+function filterProducts() {
+    const searchText =
+        searchInput.value.toLowerCase().trim();
+
+    productCards.forEach(function(card) {
+        const name = card.dataset.name || "";
+        const brand = card.dataset.brand || "";
+        const category = card.dataset.category || "";
+
+        const matchesSearch =
+            name.includes(searchText) ||
+            brand.includes(searchText);
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            category.includes(selectedCategory);
+
+        card.style.display =
+            matchesSearch && matchesCategory ? "" : "none";
+    });
+}
+
+searchInput.addEventListener("input", filterProducts);
+
+categoryButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+        selectedCategory = button.dataset.category;
+
+        categoryButtons.forEach(function(item) {
+            item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        filterProducts();
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find Orders | Myntra</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(
+                135deg,
+                #fff0f6,
+                #f3e8ff,
+                #ffe4ec
+            );
+        }
+
+        .order-container {
+            width: 100%;
+            max-width: 480px;
+            padding: 40px 30px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 12px 35px rgba(120, 50, 100, 0.15);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: #ff3f6c;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            color: #282c3f;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #696b79;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .message.error {
+            background: #ffe5e5;
+            color: #b42318;
+        }
+
+        .message.success {
+            background: #e6f8ed;
+            color: #187744;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            color: #282c3f;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 9px;
+        }
+
+        input[type="email"] {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d4d5d9;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="email"]:focus {
+            border-color: #ff3f6c;
+            box-shadow: 0 0 0 3px rgba(255, 63, 108, 0.12);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #ff3f6c, #c026d3);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(192, 38, 211, 0.25);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 24px;
+            color: #ff3f6c;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .note {
+            color: #94969f;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 480px) {
+            .order-container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="order-container">
+
+        <div class="logo">Myntra</div>
+
+        <h1>Find Your Orders</h1>
+
+        <p class="description">
+            Enter the email address you used when booking a product
+            to look up your order history.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="customer_email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="customer_email"
+                    name="customer_email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="submit-btn">
+                View My Orders
+            </button>
+        </form>
+
+        <a href="{% url 'shop' %}" class="back-link">
+            &larr; Back to Shop
+        </a>
+
+        <p class="note">
+            This is a basic learning feature. Email entry alone
+            does not verify your identity.
+        </p>
+
+    </div>
+
+</body>
+</html>
